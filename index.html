@@ -76,7 +76,7 @@ footer {
 <header>
   <div class="header-left">
     <h1>Farm Transition<br>Flow Report</h1>
-    <p>SOURCE: TRANSITION_SUMMARY.CSV &nbsp;·&nbsp; 79,718 ROWS &nbsp;·&nbsp; 5 REPORTING PERIODS</p>
+    <p>SOURCE: TRANSITION_SUMMARY.CSV &nbsp;·&nbsp; 79,718 ROWS &nbsp;·&nbsp; 6 REPORTING PERIODS</p>
   </div>
   <div class="header-tag">ALL RPs · GROWER IDs NORMALISED</div>
 </header>
@@ -103,7 +103,7 @@ footer {
 </div>
 
 <footer>
-  <span>GENERATED MAY 2026</span>
+  <span>GENERATED DECEMBER 2026</span>
   <span>⚠ RP2→RP3: grower ID format change — 408/424 growers resolved via mapping; 16 counted as fully removed</span>
 </footer>
 
@@ -114,7 +114,8 @@ const TRANSITIONS = [
   {"fromRP":"1","toRP":"2","growersAdded":264,"growersFullRem":15,"growersPartRem":42,"growersUnchanged":118,"fieldsAdded":4007,"fieldsFullRem":58,"fieldsPartRem":59,"fieldsSame":1065,"acresAdded":333937.6,"acresFullRem":5139.0,"acresPartRem":6268.7,"acresSame":88890.6,"creditsAdded":96806.9,"creditsFullRem":1236.93,"creditsPartRem":880.42,"creditsSame":14471.18,"totalGrowersA":175,"totalGrowersB":424,"totalFieldsA":1182,"totalFieldsB":5072,"totalAcresA":100371.8,"totalAcresB":423740.0,"totalCreditsA":24890.0,"totalCreditsB":111389.0},
   {"fromRP":"2","toRP":"3","growersAdded":564,"growersFullRem":16,"growersPartRem":187,"growersUnchanged":221,"fieldsAdded":11541,"fieldsFullRem":93,"fieldsPartRem":769,"fieldsSame":4210,"acresAdded":946762.5,"acresFullRem":4817.5,"acresPartRem":76043.3,"acresSame":341754.7,"creditsAdded":100128.52,"creditsFullRem":1509.03,"creditsPartRem":16689.06,"creditsSame":62780.73,"totalGrowersA":424,"totalGrowersB":972,"totalFieldsA":5072,"totalFieldsB":15751,"totalAcresA":423740.0,"totalAcresB":1289360.7,"totalCreditsA":111389.0,"totalCreditsB":163048.0},
   {"fromRP":"3","toRP":"4","growersAdded":314,"growersFullRem":199,"growersPartRem":224,"growersUnchanged":549,"fieldsAdded":7961,"fieldsFullRem":2594,"fieldsPartRem":886,"fieldsSame":12271,"acresAdded":621747.3,"acresFullRem":315050.2,"acresPartRem":76921.0,"acresSame":894939.4,"creditsAdded":306971.43,"creditsFullRem":26019.1,"creditsPartRem":8887.95,"creditsSame":323047.66,"totalGrowersA":972,"totalGrowersB":1087,"totalFieldsA":15751,"totalFieldsB":20232,"totalAcresA":1289360.7,"totalAcresB":1517893.4,"totalCreditsA":163048.0,"totalCreditsB":630705.0},
-  {"fromRP":"4","toRP":"5","growersAdded":495,"growersFullRem":158,"growersPartRem":283,"growersUnchanged":646,"fieldsAdded":19783,"fieldsFullRem":1482,"fieldsPartRem":1113,"fieldsSame":17637,"acresAdded":1185284.6,"acresFullRem":120105.0,"acresPartRem":84086.5,"acresSame":1275762.9,"creditsAdded":790626.29,"creditsFullRem":47856.24,"creditsPartRem":40783.93,"creditsSame":395533.29,"totalGrowersA":1087,"totalGrowersB":1424,"totalFieldsA":20232,"totalFieldsB":37420,"totalAcresA":1517893.4,"totalAcresB":2462453.5,"totalCreditsA":630705.0,"totalCreditsB":1187163.0}
+  {"fromRP":"4","toRP":"5","growersAdded":495,"growersFullRem":158,"growersPartRem":283,"growersUnchanged":646,"fieldsAdded":19783,"fieldsFullRem":1482,"fieldsPartRem":1113,"fieldsSame":17637,"acresAdded":1185284.6,"acresFullRem":120105.0,"acresPartRem":84086.5,"acresSame":1275762.9,"creditsAdded":790626.29,"creditsFullRem":47856.24,"creditsPartRem":40783.93,"creditsSame":395533.29,"totalGrowersA":1087,"totalGrowersB":1424,"totalFieldsA":20232,"totalFieldsB":37420,"totalAcresA":1517893.4,"totalAcresB":2462453.5,"totalCreditsA":630705.0,"totalCreditsB":1187163.0},
+  {"fromRP":"5","toRP":"6","growersAdded":490,"growersFullRem":197,"growersPartRem":435,"growersUnchanged":792,"fieldsAdded":13493,"fieldsFullRem":5071,"fieldsPartRem":3005,"fieldsSame":29313,"acresAdded":874216.14,"acresFullRem":212900.25,"acresPartRem":163373.71,"acresSame":2031749.09,"creditsAdded":409066.99,"creditsFullRem":93847.56,"creditsPartRem":85146.26,"creditsSame":686452.12,"totalGrowersA":1424,"totalGrowersB":1717,"totalFieldsA":37420,"totalFieldsB":42806,"totalAcresA":2462453.5,"totalAcresB":2981313.9,"totalCreditsA":1187163.0,"totalCreditsB":1126365.0}
 ];
 
 const METRICS = [
@@ -152,7 +153,7 @@ function draw(){
   const padR    = 70;   // right label padding
   const mt      = 30;
   const mb      = 50;   // extra bottom for exit nodes
-  const colGap  = (W - padL - padR - nW * 5) / 4; // gap between columns
+  const colGap  = (W - padL - padR - nW * 6) / 5; // gap between columns
   const maxBarH = 280;  // max height for the tallest bar
 
   // Collect all RP totals
@@ -162,12 +163,13 @@ function draw(){
     TRANSITIONS[1][metric.totalB],
     TRANSITIONS[2][metric.totalB],
     TRANSITIONS[3][metric.totalB],
+    TRANSITIONS[4][metric.totalB],
   ];
   const globalMax = Math.max(...rpTotals);
   const scale = v => v > 0 ? Math.max(Math.round((v / globalMax) * maxBarH), 3) : 0;
 
   // Column x positions (left edge of each bar)
-  const colX = [0,1,2,3,4].map(i => padL + i*(nW+colGap));
+  const colX = [0,1,2,3,4,5].map(i => padL + i*(nW+colGap));
 
   // Bar heights for each RP column
   const rpH = rpTotals.map(scale);
@@ -338,12 +340,12 @@ function draw(){
   });
 
   // Draw RP bars (on top of ribbons)
-  [0,1,2,3,4].forEach(i=>{
+  [0,1,2,3,4,5].forEach(i=>{
     bar(colX[i], rpY0[i], rpH[i], C.rp);
   });
 
   // RP column labels (top)
-  [0,1,2,3,4].forEach(i=>{
+  [0,1,2,3,4,5].forEach(i=>{
     g.append('text')
       .attr('x', colX[i]+nW/2).attr('y', mt-10)
       .attr('text-anchor','middle').attr('font-size',11).attr('fill',textCol)
